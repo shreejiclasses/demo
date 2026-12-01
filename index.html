@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shree Ji Classes, Kota | श्री जी क्लासेज, कोटा — Govt. Exam Coaching</title>
+  <meta name="description" content="Shree Ji Classes, Kota — Keshavpura Chauraha's premier government competitive exam coaching institute for Rajasthan Police, CET, RAS, SI, Patwar, LDC, REET, SSC, Bank & Railway." />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Modern English UI) + Noto Sans Devanagari (Crisp Hindi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Config for Font Family -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
+            hindi: ['"Noto Sans Devanagari"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Design Tokens, Gemini Gradients & Dual-Theme Variables -->
+  <style>
+    /* ============================================================
+       THEME VARIABLES (DARK MODE DEFAULT & LIGHT MODE)
+       ============================================================ */
+    :root,
+    [data-theme="dark"] {
+      --bg-primary: #090D16;
+      --bg-secondary: #0E1422;
+      --bg-card: rgba(17, 24, 39, 0.72);
+      --bg-card-solid: #111827;
+      --bg-card-hover: rgba(24, 34, 56, 0.9);
+      --bg-nav: rgba(9, 13, 22, 0.78);
+      --bg-input: rgba(15, 23, 42, 0.85);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(99, 102, 241, 0.35);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-blue: #4285F4;
+      --accent-indigo: #6366F1;
+      --accent-cyan: #38BDF8;
+      --pill-bg: rgba(66, 133, 244, 0.12);
+      --pill-border: rgba(66, 133, 244, 0.28);
+      --pill-text: #7DD3FC;
+      --card-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.65);
+      --glow-opacity: 0.22;
+      --badge-gold-bg: rgba(245, 158, 11, 0.14);
+      --badge-gold-text: #FBBF24;
+      --badge-gold-border: rgba(245, 158, 11, 0.32);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #F8FAFC;
+      --bg-secondary: #F1F5F9;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-card-solid: #FFFFFF;
+      --bg-card-hover: #FFFFFF;
+      --bg-nav: rgba(255, 255, 255, 0.86);
+      --bg-input: #FFFFFF;
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(26, 115, 232, 0.35);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent-blue: #1A73E8;
+      --accent-indigo: #4F46E5;
+      --accent-cyan: #0284C7;
+      --pill-bg: rgba(26, 115, 232, 0.09);
+      --pill-border: rgba(26, 115, 232, 0.22);
+      --pill-text: #1A73E8;
+      --card-shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.12);
+      --glow-opacity: 0.12;
+      --badge-gold-bg: rgba(217, 119, 6, 0.1);
+      --badge-gold-text: #B45309;
+      --badge-gold-border: rgba(217, 119, 6, 0.28);
+    }
+
+    /* Base & Theme Transitions */
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphic Surfaces */
+    .glass-nav {
+      background-color: var(--bg-nav);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .glass-card {
+      background-color: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--card-shadow);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  background-color 0.35s ease,
+                  box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-strong);
+      background-color: var(--bg-card-hover);
+    }
+
+    /* Gemini Signature Text & Button Gradients */
+    .gemini-text {
+      background: linear-gradient(135deg, #4285F4 0%, #6366F1 48%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    [data-theme="light"] .gemini-text {
+      background: linear-gradient(135deg, #1A73E8 0%, #4F46E5 55%, #0284C7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gemini-btn {
+      background: linear-gradient(135deg, #4285F4 0%, #6366F1 60%, #2563EB 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 28px -8px rgba(66, 133, 244, 0.55);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .gemini-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -8px rgba(99, 102, 241, 0.65);
+      filter: brightness(1.06);
+    }
+
+    .gemini-outline-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      transition: all 0.25s ease;
+    }
+
+    .gemini-outline-btn:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-2px);
+    }
+
+    /* Glowing Portrait Border for Director */
+    .director-glow-frame {
+      position: relative;
+      padding: 3px;
+      border-radius: 1.75rem;
+      background: linear-gradient(135deg, #4285F4, #6366F1, #38BDF8, #4285F4);
+      background-size: 220% 220%;
+      animation: gradientFlow 7s ease infinite;
+      box-shadow: 0 24px 60px -18px rgba(66, 133, 244, 0.4);
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Subtle Ambient Orbs */
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(110px);
+      opacity: var(--glow-opacity);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Pill & Filter Active Styles */
+    .theme-pill {
+      background-color: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--pill-text);
+    }
+
+    .filter-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, #4285F4 0%, #6366F1 100%);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px -6px rgba(66, 133, 244, 0.55);
+    }
+
+    /* Custom Badge for Guarantee Batch */
+    .guarantee-badge {
+      background-color: var(--badge-gold-bg);
+      color: var(--badge-gold-text);
+      border: 1px solid var(--badge-gold-border);
+    }
+
+    /* Form Controls */
+    .form-field {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .form-field:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.2);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle Pulse on Floating WhatsApp Button */
+    @keyframes waPulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+      70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    .wa-float {
+      animation: waPulse 2.4s infinite;
+    }
+
+    /* Secondary Text Helpers using CSS Vars */
+    .text-sec { color: var(--text-secondary); }
+    .text-mut { color: var(--text-muted); }
+    .bg-sec { background-color: var(--bg-secondary); }
+    .border-theme { border-color: var(--border-subtle); }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.4); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(66, 133, 244, 0.7); }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-500/30 selection:text-blue-200">
+
+  <!-- =========================================================================
+       DEVELOPER ASSET GUIDE (DROP YOUR PHOTOS IN THE SAME FOLDER AS index.html):
+       1. logo.png            -> Shree Ji Classes circular logo (falls back to exact inline SVG)
+       2. rakesh-sir.jpg      -> Director Rakesh Sir portrait photo
+       3. results-banner.jpg  -> Selection Wall / Police & Patwar Results banner photo
+       4. office.jpg          -> Shree Ji Classes Office / Campus front photo
+       Nothing will ever look broken even if these files aren't added yet!
+       ========================================================================= -->
+
+  <!-- ============================================================
+       1. STICKY GLASSMORPHIC NAVBAR
+       ============================================================ -->
+  <header class="glass-nav fixed top-0 inset-x-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3 gap-3">
+
+        <!-- Brand Logo & Name -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <!-- Real Logo Image with Custom Shree Ji Classes SVG Emblem Fallback -->
+          <div class="relative w-11 h-11 sm:w-12 sm:h-12 flex-shrink-0 rounded-full overflow-hidden shadow-lg ring-2 ring-amber-400/50 transition-transform duration-300 group-hover:scale-105">
+            <!-- Place logo.png in the same folder as index.html -->
+            <img
+              src="logo.png"
+              alt="Shree Ji Classes Logo"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <!-- Custom Crafted Inline SVG Replicating Shree Ji Classes' Official Logo -->
+            <svg viewBox="0 0 120 120" class="w-full h-full hidden" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shree Ji Classes Emblem">
+              <defs>
+                <linearGradient id="goldRingNav" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FDE68A" />
+                  <stop offset="45%" stop-color="#D97706" />
+                  <stop offset="75%" stop-color="#FBBF24" />
+                  <stop offset="100%" stop-color="#B45309" />
+                </linearGradient>
+              </defs>
+              <!-- Black Circular Emblem -->
+              <circle cx="60" cy="60" r="58" fill="#0A0D14" />
+              <!-- Metallic Gold Double Ring -->
+              <circle cx="60" cy="60" r="55" fill="none" stroke="url(#goldRingNav)" stroke-width="4" />
+              <circle cx="60" cy="60" r="49" fill="none" stroke="url(#goldRingNav)" stroke-width="1.2" opacity="0.8" />
+              <!-- White Graduation Cap on Top -->
+              <polygon points="60,18 35,28 60,38 85,28" fill="#FFFFFF" />
+              <path d="M44,32 L44,41 C44,44 51,47 60,47 C69,47 76,44 76,41 L76,32 L60,39 Z" fill="#E2E8F0" />
+              <line x1="82" y1="29" x2="82" y2="41" stroke="#FBBF24" stroke-width="2" />
+              <circle cx="82" cy="42" r="2.2" fill="#FBBF24" />
+              <!-- Stylized White Devanagari "श्रीजी" -->
+              <text x="60" y="74" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Devanagari', sans-serif" font-weight="800" font-size="27">श्रीजी</text>
+              <!-- Subtitle "क्लासेज, कोटा" -->
+              <text x="60" y="94" text-anchor="middle" fill="#FDE68A" font-family="'Noto Sans Devanagari', sans-serif" font-weight="700" font-size="11.5">क्लासेज, कोटा</text>
+            </svg>
+          </div>
+
+          <div class="leading-tight">
+            <div class="font-extrabold text-base sm:text-lg tracking-tight flex items-center gap-1.5">
+              <span>Shree Ji Classes</span>
+            </div>
+            <div class="text-xs font-medium text-sec flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-500 inline-block"></span>
+              Keshavpura, Kota
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold">
+          <a href="#home" class="px-3.5 py-2 rounded-xl text-sec hover:text-[var(--text-primary)] hover:bg-blue-500/10 transition">Home</a>
+          <a href="#courses" class="px-3.5 py-2 rounded-xl text-sec hover:text-[var(--text-primary)] hover:bg-blue-500/10 transition">Courses</a>
+          <a href="#director" class="px-3.5 py-2 rounded-xl text-sec hover:text-[var(--text-primary)] hover:bg-blue-500/10 transition">Director</a>
+          <a href="#facilities" class="px-3.5 py-2 rounded-xl text-sec hover:text-[var(--text-primary)] hover:bg-blue-500/10 transition">Facilities</a>
+          <a href="#results" class="px-3.5 py-2 rounded-xl text-sec hover:text-[var(--text-primary)] hover:bg-blue-500/10 transition">Results</a>
+          <a href="#contact" class="px-3.5 py-2 rounded-xl text-sec hover:text-[var(--text-primary)] hover:bg-blue-500/10 transition">Contact</a>
+        </nav>
+
+        <!-- Right Controls: Theme Toggle, Call Now, Mobile Menu Button -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Dark / Light Mode Toggle -->
+          <button
+            id="themeToggle"
+            type="button"
+            aria-label="Toggle Dark or Light Mode"
+            title="Switch Dark / Light Theme"
+            class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-sec hover:text-blue-400 focus:outline-none cursor-pointer"
+          >
+            <!-- Sun Icon (shown in Dark Mode to switch to Light) -->
+            <svg id="sunIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+            <!-- Moon Icon (shown in Light Mode to switch to Dark) -->
+            <svg id="moonIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
+
+          <!-- Direct Call Now CTA -->
+          <a
+            href="tel:+918875723770"
+            class="gemini-btn hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+            </svg>
+            <span>Call Now</span>
+          </a>
+
+          <!-- Mobile Hamburger Menu Toggle -->
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Open Navigation Menu"
+            class="lg:hidden w-10 h-10 rounded-xl glass-card flex items-center justify-center focus:outline-none"
+          >
+            <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M6 6l12 12M18 6l-12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="lg:hidden hidden border-t border-theme px-4 pt-3 pb-5 space-y-1.5" style="background-color: var(--bg-card-solid);">
+      <a href="#home" class="mobile-link block px-4 py-3 rounded-xl font-semibold hover:bg-blue-500/10 transition">Home</a>
+      <a href="#courses" class="mobile-link block px-4 py-3 rounded-xl font-semibold hover:bg-blue-500/10 transition">Courses Offered</a>
+      <a href="#director" class="mobile-link block px-4 py-3 rounded-xl font-semibold hover:bg-blue-500/10 transition">Director — Rakesh Sir</a>
+      <a href="#facilities" class="mobile-link block px-4 py-3 rounded-xl font-semibold hover:bg-blue-500/10 transition">Facilities</a>
+      <a href="#results" class="mobile-link block px-4 py-3 rounded-xl font-semibold hover:bg-blue-500/10 transition">Results & Hall of Fame</a>
+      <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl font-semibold hover:bg-blue-500/10 transition">Contact & Location</a>
+      <div class="pt-2 grid grid-cols-2 gap-2.5">
+        <a href="tel:+918875723770" class="gemini-btn flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-bold">
+          Call Now
+        </a>
+        <a href="https://wa.me/918875723770?text=Hello%20Shree%20Ji%20Classes%2C%20I%20would%20like%20to%20book%20a%20free%20demo%20class." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       2. HERO SECTION
+       ============================================================ -->
+  <section id="home" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden">
+    <!-- Subtle Gemini Ambient Glow Orbs -->
+    <div class="ambient-orb w-80 h-80 sm:w-[30rem] sm:h-[30rem] bg-blue-500 -top-24 -left-24"></div>
+    <div class="ambient-orb w-72 h-72 sm:w-[26rem] sm:h-[26rem] bg-indigo-500 top-32 -right-24"></div>
+    <div class="ambient-orb w-64 h-64 bg-sky-400 bottom-0 left-1/3"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+
+        <!-- Motto Pill Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full theme-pill text-xs sm:text-sm font-semibold mb-6 shadow-sm">
+          <span>🏆 श्रेष्ठता का समावेश</span>
+          <span class="opacity-50">•</span>
+          <span>Keshavpura Chauraha, Kota</span>
+        </div>
+
+        <!-- Primary Headline -->
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.1] mb-4">
+          <span class="gemini-text">Shree Ji Classes,</span>
+          <span class="block sm:inline"> Kota</span>
+        </h1>
+
+        <!-- Bold Devanagari Signature Slogan -->
+        <div class="my-6 inline-block px-5 py-3.5 sm:px-8 sm:py-4 rounded-2xl glass-card border-blue-500/25">
+          <p class="font-hindi text-xl sm:text-3xl font-extrabold tracking-wide leading-snug">
+            “पढ़ा तो कोई भी देगा, <span class="gemini-text">सलेक्शन तो श्री जी ही देगा।</span>”
+          </p>
+        </div>
+
+        <!-- Description -->
+        <p class="text-base sm:text-lg text-sec max-w-2xl mx-auto leading-relaxed mb-9">
+          Kota's most trusted offline coaching institute for <strong class="text-[var(--text-primary)]">Rajasthan State &amp; Central Government Competitive Exams</strong> — featuring dedicated <strong class="text-[var(--text-primary)]">Separate Batches</strong> and result-driven <strong class="text-[var(--text-primary)]">Guarantee Batches</strong> under the mentorship of Rakesh Sir.
+        </p>
+
+        <!-- Primary CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-14">
+          <a
+            href="https://wa.me/918875723770?text=Namaste%20Shree%20Ji%20Classes%2C%20Kota!%20Main%20Free%20Demo%20Class%20aur%20naye%20batch%20ki%20jankari%20chahta%20hoon."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="gemini-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-base font-bold"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.486 2 2 6.486 2 12c0 1.842.501 3.636 1.449 5.207L2 22l4.938-1.384A9.939 9.939 0 0012 22c5.514 0 10-4.486 10-10S17.514 2 12 2z" />
+            </svg>
+            <span>Book Free Demo (WhatsApp)</span>
+          </a>
+
+          <a
+            href="#courses"
+            class="gemini-outline-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl text-base font-bold"
+          >
+            <span>View All Courses</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Stats Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 reveal">
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold gemini-text">1000+</div>
+            <div class="text-xs sm:text-sm font-semibold text-sec mt-1">Govt. Selections</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold gemini-text">15+</div>
+            <div class="text-xs sm:text-sm font-semibold text-sec mt-1">Exam Batches</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold gemini-text">Guarantee</div>
+            <div class="text-xs sm:text-sm font-semibold text-sec mt-1">Special Police Batches</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold gemini-text">Kota's #1</div>
+            <div class="text-xs sm:text-sm font-semibold text-sec mt-1">Keshavpura's Trusted Name</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3. COURSES OFFERED (INFORMATIONAL ONLY — NO ONLINE SELLING)
+       ============================================================ -->
+  <section id="courses" class="py-16 sm:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading -->
+      <div class="text-center max-w-3xl mx-auto mb-10 reveal">
+        <span class="inline-block px-3.5 py-1.5 rounded-full theme-pill text-xs font-bold uppercase tracking-wider mb-3">
+          Offline Classroom Programs
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
+          Courses <span class="gemini-text">Offered</span>
+        </h2>
+        <p class="text-sec text-sm sm:text-base">
+          हर सरकारी एग्जाम के लिए अलग, व्यवस्थित ऑफलाइन बैच — अपडेटेड सिलेबस, नियमित ओएमआर टेस्ट और अनुभवी फैकल्टी के साथ।
+        </p>
+      </div>
+
+      <!-- Interactive Category Filter Pills -->
+      <div id="courseFilters" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-10 reveal" role="tablist" aria-label="Course Categories">
+        <button type="button" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">All Exams</button>
+        <button type="button" data-filter="police" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">Police &amp; Defence</button>
+        <button type="button" data-filter="rajasthan" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">Rajasthan State</button>
+        <button type="button" data-filter="central" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">SSC / Bank / Railway</button>
+        <button type="button" data-filter="teaching" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">Teaching &amp; Other</button>
+      </div>
+
+      <!-- Courses Grid (8 Dedicated Cards) -->
+      <div id="coursesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <!-- Course 1: Rajasthan Police & Jail Prahari -->
+        <article data-category="police rajasthan" class="course-card glass-card rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1.5 reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg theme-pill">Police &amp; Defence</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg guarantee-badge">★ Guarantee Batch</span>
+            </div>
+            <h3 class="text-lg font-extrabold mb-2 leading-snug">Rajasthan Police &amp; Jail Prahari</h3>
+            <p class="text-xs font-semibold text-blue-400 mb-2">Constable &amp; Jail Prahari</p>
+            <p class="text-sm text-sec leading-relaxed mb-5">
+              Dedicated Guarantee Batch focused on high-scoring Rajasthan GK, Reasoning, Computer &amp; full syllabus mastery with weekly OMR mock tests.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/918875723770?text=Hello%20Shree%20Ji%20Classes%2C%20please%20share%20batch%20timings%20for%20Rajasthan%20Police%20%26%20Jail%20Prahari%20Guarantee%20Batch."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-xs font-bold border border-theme hover:border-blue-500/60 hover:text-blue-400 transition"
+          >
+            <span>Ask Batch Timings</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </article>
+
+        <!-- Course 2: CET -->
+        <article data-category="rajasthan" class="course-card glass-card rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1.5 reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg theme-pill">Rajasthan State</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">Separate Batch</span>
+            </div>
+            <h3 class="text-lg font-extrabold mb-2 leading-snug">CET — Common Eligibility Test</h3>
+            <p class="text-xs font-semibold text-blue-400 mb-2">Graduation &amp; 12th Level</p>
+            <p class="text-sm text-sec leading-relaxed mb-5">
+              Exclusive separate batches for Senior Secondary (12th) &amp; Graduation Level CET with complete printed notes and topic-wise practice sheets.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/918875723770?text=Hello%20Shree%20Ji%20Classes%2C%20please%20share%20batch%20timings%20for%20CET%20(Graduation%20%2F%2012th%20Level)."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-xs font-bold border border-theme hover:border-blue-500/60 hover:text-blue-400 transition"
+          >
+            <span>Ask Batch Timings</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </article>
+
+        <!-- Course 3: RAS & Rajasthan SI -->
+        <article data-category="rajasthan police" class="course-card glass-card rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1.5 reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg theme-pill">Officer Level</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-400 border border-sky-500/30">Foundation</span>
+            </div>
+            <h3 class="text-lg font-extrabold mb-2 leading-snug">RAS &amp; Rajasthan SI</h3>
+            <p class="text-xs font-semibold text-blue-400 mb-2">Sub-Inspector • Pre &amp; Mains</p>
+            <p class="text-sm text-sec leading-relaxed mb-5">
+              Comprehensive Foundation &amp; Mains preparation covering General Studies, Rajasthan History, Polity, Hindi Grammar &amp; answer-writing strategy.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/918875723770?text=Hello%20Shree%20Ji%20Classes%2C%20please%20share%20batch%20timings%20for%20RAS%20%26%20Rajasthan%20SI."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-xs font-bold border border-theme hover:border-blue-500/60 hover:text-blue-400 transition"
+          >
+            <span>Ask Batch Timings</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </article>
+
+        <!-- Course 4: Patwar & LDC -->
+        <article data-category="rajasthan" class="course-card glass-card rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1.5 reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg theme-pill">Rajasthan State</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg guarantee-badge">Top Results</span>
+            </div>
+            <h3 class="text-lg font-extrabold mb-2 leading-snug">Patwar &amp; LDC</h3>
+            <p class="text-xs font-semibold text-blue-400 mb-2">High Selection Track Record</p>
+            <p class="text-sm text-sec leading-relaxed mb-5">
+              Complete syllabus coverage for RSSB Patwari &amp; LDC exams with dedicated Maths, Hindi, English, GK modules &amp; intensive test series.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/918875723770?text=Hello%20Shree%20Ji%20Classes%2C%20please%20share%20batch%20timings%20for%20Patwar%20%26%20LDC."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-xs font-bold border border-theme hover:border-blue-500/60 hover:text-blue-400 transition"
+          >
+            <span>Ask Batch Timings</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </article>
+
+        <!-- Course 5: REET, BSTC & PTET -->
+        <article data-category="teaching" class="course-card glass-card rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1.5 reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg theme-pill">Teaching Exams</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">Separate Batch</span>
+            </div>
+            <h3 class="text-lg font-extrabold mb-2 leading-snug">REET, BSTC &amp; PTET</h3>
+            <p class="text-xs font-semibold text-blue-400 mb-2">Shikshak Bharti 1st, 2nd &amp; 3rd Grade</p>
+            <p class="text-sm text-sec leading-relaxed mb-5">
+              Focused preparation for REET Pre &amp; Mains, Grade I/II/III Teacher Bharti, BSTC &amp; PTET with Child Psychology, Teaching Methods &amp; Subject mastery.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/918875723770?text=Hello%20Shree%20Ji%20Classes%2C%20please%20share%20batch%20timings%20for%20REET%2C%20BSTC%20%26%20PTET."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-xs font-bold border border-theme hover:border-blue-500/60 hover:text-blue-400 transition"
+          >
+            <span>Ask Batch Timings</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </article>
+
+        <!-- Course 6: SSC, Banking & Railway -->
+        <article data-category="central" class="course-card glass-card rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1.5 reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg theme-pill">Central Govt.</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">Separate Batch</span>
+            </div>
+            <h3 class="text-lg font-extrabold mb-2 leading-snug">SSC, Banking &amp; Railway</h3>
+            <p class="text-xs font-semibold text-blue-400 mb-2">CGL, CHSL, Bank PO/Clerk, ALP &amp; NTPC</p>
+            <p class="text-sm text-sec leading-relaxed mb-5">
+              Speed &amp; accuracy oriented training for Quantitative Aptitude, Reasoning, General Science &amp; English with special Loco Pilot &amp; Railway batches.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/918875723770?text=Hello%20Shree%20Ji%20Classes%2C%20please%20share%20batch%20timings%20for%20SSC%2C%20Banking%20%26%20Railway."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-xs font-bold border border-theme hover:border-blue-500/60 hover:text-blue-400 transition"
+          >
+            <span>Ask Batch Timings</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </article>
+
+        <!-- Course 7: Krishi Paryavekshak -->
+        <article data-category="rajasthan" class="course-card glass-card rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1.5 reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg theme-pill">Rajasthan State</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Targeted Prep</span>
+            </div>
+            <h3 class="text-lg font-extrabold mb-2 leading-snug">Krishi Paryavekshak</h3>
+            <p class="text-xs font-semibold text-blue-400 mb-2">Agriculture Supervisor</p>
+            <p class="text-sm text-sec leading-relaxed mb-5">
+              Specialized Rajasthan State exam batch covering Agronomy, Horticulture, Animal Husbandry, Hindi &amp; Rajasthan GK with exam-pattern tests.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/918875723770?text=Hello%20Shree%20Ji%20Classes%2C%20please%20share%20batch%20timings%20for%20Krishi%20Paryavekshak%20(Agriculture%20Supervisor)."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-xs font-bold border border-theme hover:border-blue-500/60 hover:text-blue-400 transition"
+          >
+            <span>Ask Batch Timings</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </article>
+
+        <!-- Course 8: J.En. & Mahila Supervisor -->
+        <article data-category="teaching rajasthan" class="course-card glass-card rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1.5 reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg theme-pill">Technical &amp; State</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-400 border border-sky-500/30">Focused Batch</span>
+            </div>
+            <h3 class="text-lg font-extrabold mb-2 leading-snug">J.En. &amp; Mahila Supervisor</h3>
+            <p class="text-xs font-semibold text-blue-400 mb-2">Focused Technical &amp; State Govt.</p>
+            <p class="text-sm text-sec leading-relaxed mb-5">
+              Dedicated classroom batches designed around latest state exam blueprints, conceptual clarity, revision marathons, and doubt-clearing.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/918875723770?text=Hello%20Shree%20Ji%20Classes%2C%20please%20share%20batch%20timings%20for%20J.En.%20%26%20Mahila%20Supervisor."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-xs font-bold border border-theme hover:border-blue-500/60 hover:text-blue-400 transition"
+          >
+            <span>Ask Batch Timings</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       4. DIRECTOR SPOTLIGHT — RAKESH SIR
+       ============================================================ -->
+  <section id="director" class="py-16 sm:py-24 bg-sec/60 border-y border-theme relative overflow-hidden">
+    <div class="ambient-orb w-80 h-80 bg-blue-600 -right-24 top-10"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+        <!-- Left Column: Rakesh Sir's Framed Portrait -->
+        <div class="lg:col-span-5 reveal">
+          <div class="director-glow-frame max-w-md mx-auto">
+            <div class="relative rounded-[1.6rem] overflow-hidden aspect-[4/5]" style="background-color: var(--bg-card-solid);">
+              <!--
+                DEVELOPER NOTE:
+                Drop Director Rakesh Sir's photo named "rakesh-sir.jpg" in the same folder as index.html.
+                If missing, the sleek portrait placeholder below automatically renders.
+              -->
+              <img
+                src="rakesh-sir.jpg"
+                alt="Rakesh Sir - Director, Shree Ji Classes Kota"
+                class="w-full h-full object-cover object-top"
+                onerror="this.style.display='none'; document.getElementById('directorFallback').classList.remove('hidden'); document.getElementById('directorFallback').classList.add('flex');"
+              />
+
+              <!-- Clean Fallback Portrait Placeholder (Shown only if rakesh-sir.jpg is not found) -->
+              <div id="directorFallback" class="hidden w-full h-full flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white">
+                <div class="w-28 h-28 rounded-full bg-blue-500/20 border-2 border-blue-400/50 flex items-center justify-center mb-5 shadow-lg">
+                  <svg class="w-14 h-14 text-blue-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                  </svg>
+                </div>
+                <p class="font-hindi text-2xl font-extrabold text-white">राकेश सर</p>
+                <p class="text-sm text-sky-300 font-semibold mt-1">Director • Shree Ji Classes, Kota</p>
+                <span class="mt-4 px-3 py-1 rounded-full text-[11px] bg-white/10 text-slate-300 border border-white/15">
+                  Place <code class="text-sky-300">rakesh-sir.jpg</code> in folder
+                </span>
+              </div>
+
+              <!-- Floating Director Badge Overlay -->
+              <div class="absolute bottom-4 inset-x-4">
+                <div class="backdrop-blur-md bg-slate-950/80 border border-white/15 rounded-2xl px-4 py-3 flex items-center justify-between text-white shadow-xl">
+                  <div>
+                    <div class="font-extrabold text-sm sm:text-base">Rakesh Sir</div>
+                    <div class="text-xs text-sky-300 font-medium">Founder &amp; Director</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-blue-500/25 border border-blue-400/40 text-[11px] font-bold text-sky-200">
+                    निदेशक
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Message from Director -->
+        <div class="lg:col-span-7 reveal">
+          <span class="inline-block px-3.5 py-1.5 rounded-full theme-pill text-xs font-bold uppercase tracking-wider mb-3">
+            Leadership &amp; Mentorship
+          </span>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-2">
+            Message from <span class="gemini-text">Director</span>
+          </h2>
+          <p class="font-hindi text-xl sm:text-2xl font-bold text-blue-400 mb-6">
+            राकेश सर || निदेशक
+          </p>
+
+          <blockquote class="glass-card rounded-2xl p-6 sm:p-7 mb-7 relative">
+            <svg class="w-9 h-9 text-blue-500/30 absolute top-5 right-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+            </svg>
+            <p class="font-hindi text-sm sm:text-base text-sec leading-relaxed mb-4">
+              "सरकारी नौकरी का सपना सिर्फ सिलेबस पूरा करने से नहीं, बल्कि <strong class="text-[var(--text-primary)]">सही दिशा, नियमित अभ्यास, अनुशासन और एग्जाम-फोकस्ड स्ट्रैटेजी</strong> से पूरा होता है। श्री जी क्लासेज में हम हर स्टूडेंट पर व्यक्तिगत ध्यान देते हैं — चाहे वह पहली बार तैयारी शुरू कर रहा हो या फाइनल सलेक्शन के करीब हो।"
+            </p>
+            <p class="font-hindi text-sm sm:text-base text-sec leading-relaxed">
+              "हमारा मकसद सिर्फ क्लासरूम में पढ़ाना नहीं, बल्कि हर विद्यार्थी को आत्मविश्वास के साथ फाइनल मेरिट लिस्ट तक पहुँचाना है — इसीलिए हम कहते हैं: <strong class="text-[var(--text-primary)]">पढ़ा तो कोई भी देगा, सलेक्शन तो श्री जी ही देगा।</strong>"
+            </p>
+          </blockquote>
+
+          <!-- 3 Key Mentorship Pillars -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="glass-card rounded-2xl p-4">
+              <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+              </div>
+              <h3 class="font-bold text-sm mb-1">Personal Mentorship</h3>
+              <p class="text-xs text-sec leading-relaxed">Direct guidance &amp; progress tracking by Rakesh Sir for every student.</p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4">
+              <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <h3 class="font-bold text-sm mb-1">Exam-Focused Strategy</h3>
+              <p class="text-xs text-sec leading-relaxed">Latest RSSB, RPSC &amp; SSC question trends with targeted revision.</p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4">
+              <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <h3 class="font-bold text-sm mb-1">Result Discipline</h3>
+              <p class="text-xs text-sec leading-relaxed">Strict daily study schedule, OMR practice &amp; weekly evaluations.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       5. FACILITIES & WHY CHOOSE US (BENTO GRID)
+       ============================================================ -->
+  <section id="facilities" class="py-16 sm:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <span class="inline-block px-3.5 py-1.5 rounded-full theme-pill text-xs font-bold uppercase tracking-wider mb-3">
+          Why Choose Shree Ji Classes
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
+          Facilities Built for <span class="gemini-text">Selection</span>
+        </h2>
+        <p class="text-sec text-sm sm:text-base">
+          एक ऐसा अनुशासित और स्टूडेंट-फ्रेंडली माहौल, जहाँ हर सुविधा सिर्फ आपके फाइनल सलेक्शन के लिए डिज़ाइन की गई है।
+        </p>
+      </div>
+
+      <!-- 6-Card Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- Facility 1 -->
+        <div class="glass-card rounded-2xl p-6 sm:p-7 hover:-translate-y-1 reveal">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-500/25 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold mb-2">Special Guarantee Batches</h3>
+          <p class="text-sm text-sec leading-relaxed">
+            Intensive Police Constable &amp; Jail Prahari Guarantee Batches with extended daily study hours, rigorous revision, and continuous mentoring.
+          </p>
+        </div>
+
+        <!-- Facility 2 -->
+        <div class="glass-card rounded-2xl p-6 sm:p-7 hover:-translate-y-1 reveal">
+          <div class="w-12 h-12 rounded-2xl bg-blue-500/15 text-blue-400 border border-blue-500/25 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold mb-2">Separate Exam-Wise Batches</h3>
+          <p class="text-sm text-sec leading-relaxed">
+            No clubbing of unrelated exams! CET, SSC, Banking, Railway, REET, and Police students study in completely separate, syllabus-specific classrooms.
+          </p>
+        </div>
+
+        <!-- Facility 3 -->
+        <div class="glass-card rounded-2xl p-6 sm:p-7 hover:-translate-y-1 reveal">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-400 border border-indigo-500/25 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold mb-2">Regular OMR &amp; Weekly Mock Tests</h3>
+          <p class="text-sm text-sec leading-relaxed">
+            Real exam-hall experience every week with OMR sheet testing, detailed rank analysis, negative marking control, and performance feedback.
+          </p>
+        </div>
+
+        <!-- Facility 4 -->
+        <div class="glass-card rounded-2xl p-6 sm:p-7 hover:-translate-y-1 reveal">
+          <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-400 border border-sky-500/25 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold mb-2">Updated Printed Notes &amp; Material</h3>
+          <p class="text-sm text-sec leading-relaxed">
+            Concise, exam-oriented printed study notes, current affairs booklets, and previous year solved question banks crafted by subject experts.
+          </p>
+        </div>
+
+        <!-- Facility 5 -->
+        <div class="glass-card rounded-2xl p-6 sm:p-7 hover:-translate-y-1 reveal">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold mb-2">Doubt-Solving &amp; Revision Classes</h3>
+          <p class="text-sm text-sec leading-relaxed">
+            Dedicated doubt counters and marathon revision sessions before exams ensure zero conceptual gaps in Maths, Reasoning, Science &amp; GK.
+          </p>
+        </div>
+
+        <!-- Facility 6 -->
+        <div class="glass-card rounded-2xl p-6 sm:p-7 hover:-translate-y-1 reveal">
+          <div class="w-12 h-12 rounded-2xl bg-violet-500/15 text-violet-400 border border-violet-500/25 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold mb-2">Prime Location in Kota</h3>
+          <p class="text-sm text-sec leading-relaxed">
+            Conveniently located right at <strong>Rangbari Road, Keshavpura Chauraha, Kota</strong> — easily reachable by city transport with safe surroundings.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       6. RESULTS & HALL OF FAME + CAMPUS GALLERY + REVIEWS
+       ============================================================ -->
+  <section id="results" class="py-16 sm:py-24 bg-sec/60 border-y border-theme relative overflow-hidden">
+    <div class="ambient-orb w-96 h-96 bg-indigo-600 -left-32 bottom-10"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Heading -->
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <span class="inline-block px-3.5 py-1.5 rounded-full theme-pill text-xs font-bold uppercase tracking-wider mb-3">
+          Bemisal Aitihasik Parinaam
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
+          Results &amp; <span class="gemini-text">Hall of Fame</span>
+        </h2>
+        <p class="text-sec text-sm sm:text-base">
+          Shree Ji Classes ke mehnati vidyarthiyon ne Rajasthan Police, Patwar, LDC aur CET exams mein lagaatar shandaar selections diye hain.
+        </p>
+      </div>
+
+      <!-- Historic Achievement Milestone Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10 reveal">
+        <div class="glass-card rounded-2xl p-6 border-t-2 border-t-amber-400">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-10 h-10 rounded-xl guarantee-badge flex items-center justify-center text-lg">🏅</span>
+            <div>
+              <h3 class="font-extrabold text-base">Rajasthan Police Constable</h3>
+              <p class="text-xs text-blue-400 font-semibold">Guarantee Batch Selections</p>
+            </div>
+          </div>
+          <p class="text-sm text-sec leading-relaxed">
+            Dozens of proud selections in Rajasthan Police Constable &amp; Jail Prahari across consecutive recruitments from our focused Guarantee Batches.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 border-t-2 border-t-blue-500">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-10 h-10 rounded-xl theme-pill flex items-center justify-center text-lg">🎓</span>
+            <div>
+              <h3 class="font-extrabold text-base">Patwar Bharti Top Performers</h3>
+              <p class="text-xs text-blue-400 font-semibold"> Ongoing Batches</p>
+            </div>
+          </div>
+          <p class="text-sm text-sec leading-relaxed">
+            Remarkable selection ratio in RSSB Patwar Bharti with top district ranks achieved through structured notes and rigorous mock tests.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 border-t-2 border-t-indigo-500">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 flex items-center justify-center text-lg">🚀</span>
+            <div>
+              <h3 class="font-extrabold text-base">CET, LDC &amp; Central Exams</h3>
+              <p class="text-xs text-blue-400 font-semibold">Consistent Merit Holders</p>
+            </div>
+          </div>
+          <p class="text-sm text-sec leading-relaxed">
+            Hundreds of students qualifying CET (Graduation &amp; 12th Level), LDC, REET, SSC &amp; Railway exams every year from Keshavpura, Kota.
+          </p>
+        </div>
+      </div>
+
+      <!-- Selection Wall & Institute Campus Gallery (Image Placeholders with Crisp Fallbacks) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-14 reveal">
+
+        <!-- Selection Wall Banner Photo -->
+        <div class="glass-card rounded-3xl overflow-hidden flex flex-col">
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
+            <!-- Place results-banner.jpg in the same folder as index.html -->
+            <img
+              src="results-banner.jpg"
+              alt="Shree Ji Classes Selection Wall — Rajasthan Police & Patwar Toppers"
+              class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+              onerror="this.style.display='none'; document.getElementById('resultsFallback').classList.remove('hidden'); document.getElementById('resultsFallback').classList.add('flex');"
+            />
+            <!-- Styled Fallback Card if results-banner.jpg is not placed yet -->
+            <div id="resultsFallback" class="hidden w-full h-full flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-blue-950 via-slate-900 to-indigo-950 text-white">
+              <div class="w-14 h-14 rounded-2xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center mb-3 text-amber-300">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0" />
+                </svg>
+              </div>
+              <h4 class="font-extrabold text-lg">Shree Ji Selection Wall</h4>
+              <p class="text-xs text-slate-300 mt-1 max-w-xs">Rajasthan Police Constable, Jail Prahari &amp; Patwar Selected Candidates</p>
+              <span class="mt-3 px-3 py-1 rounded-full text-[11px] bg-white/10 text-sky-300 border border-white/15">
+                Add <code>results-banner.jpg</code> in folder
+              </span>
+            </div>
+          </div>
+          <div class="p-5 flex items-center justify-between gap-3">
+            <div>
+              <h4 class="font-bold text-sm sm:text-base">Our Historic Selection Wall</h4>
+              <p class="text-xs text-sec mt-0.5">Police Constable &amp; Patwar Bharti Selected Achievers</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold guarantee-badge flex-shrink-0">Verified Results</span>
+          </div>
+        </div>
+
+        <!-- Institute Office / Campus Photo -->
+        <div class="glass-card rounded-3xl overflow-hidden flex flex-col">
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
+            <!-- Place office.jpg in the same folder as index.html -->
+            <img
+              src="office.jpg"
+              alt="Shree Ji Classes Inquiry Office & Campus — Keshavpura Chauraha, Kota"
+              class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+              onerror="this.style.display='none'; document.getElementById('officeFallback').classList.remove('hidden'); document.getElementById('officeFallback').classList.add('flex');"
+            />
+            <!-- Styled Fallback Card if office.jpg is not placed yet -->
+            <div id="officeFallback" class="hidden w-full h-full flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-950 text-white">
+              <div class="w-14 h-14 rounded-2xl bg-blue-500/20 border border-blue-400/35 flex items-center justify-center mb-3 text-sky-300">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
+                </svg>
+              </div>
+              <h4 class="font-extrabold text-lg">Shree Ji Classes Campus &amp; Office</h4>
+              <p class="text-xs text-slate-300 mt-1 max-w-xs">Rangbari Road, Keshavpura Chauraha, Kota (Rajasthan)</p>
+              <span class="mt-3 px-3 py-1 rounded-full text-[11px] bg-white/10 text-sky-300 border border-white/15">
+                Add <code>office.jpg</code> in folder
+              </span>
+            </div>
+          </div>
+          <div class="p-5 flex items-center justify-between gap-3">
+            <div>
+              <h4 class="font-bold text-sm sm:text-base">Inquiry Office &amp; Classrooms</h4>
+              <p class="text-xs text-sec mt-0.5">Rangbari Road, Keshavpura Chauraha, Kota</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold theme-pill flex-shrink-0">Visit Campus</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Student Reviews / Testimonials -->
+      <div class="mb-4 text-center reveal">
+        <h3 class="text-xl sm:text-2xl font-extrabold">What Our <span class="gemini-text">Students Say</span></h3>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 reveal">
+        <!-- Review 1 -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 text-sm mb-3" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="text-sm text-sec leading-relaxed mb-5">
+              "Rakesh Sir ka padhane aur guide karne ka tarika bilkul alag hai. Unke handwritten notes aur Rajasthan Police Guarantee Batch ke weekly OMR tests ki wajah se mera confidence double ho gaya."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-theme">
+            <div class="w-10 h-10 rounded-full bg-blue-500/20 text-blue-400 font-extrabold flex items-center justify-center text-sm">RS</div>
+            <div>
+              <div class="font-bold text-sm">Rohit Sharma</div>
+              <div class="text-xs text-mut">Rajasthan Police Batch Student</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 text-sm mb-3" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="text-sm text-sec leading-relaxed mb-5">
+              "Kota mein bahut saari coachings hain, par Shree Ji Classes mein har exam ka separate batch chalta hai. Patwar aur CET ke liye yahan ka study material aur doubt classes best hain."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-theme">
+            <div class="w-10 h-10 rounded-full bg-indigo-500/20 text-indigo-400 font-extrabold flex items-center justify-center text-sm">PM</div>
+            <div>
+              <div class="font-bold text-sm">Priya Meena</div>
+              <div class="text-xs text-mut">CET &amp; Patwar Aspirant</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 text-sm mb-3" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="text-sm text-sec leading-relaxed mb-5">
+              "Yahan ka mahol ekdum selection-oriented aur disciplined hai. Teachers har student ke weak topics par kaam karte hain. Keshavpura area mein govt. exams ke liye sabse bharosemand institute."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-theme">
+            <div class="w-10 h-10 rounded-full bg-sky-500/20 text-sky-400 font-extrabold flex items-center justify-center text-sm">AG</div>
+            <div>
+              <div class="font-bold text-sm">Ankit Gurjar</div>
+              <div class="text-xs text-mut">SSC &amp; Railway Batch Student</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       7. CONTACT, MAP & INSTANT WHATSAPP INQUIRY FORM
+       ============================================================ -->
+  <section id="contact" class="py-16 sm:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <span class="inline-block px-3.5 py-1.5 rounded-full theme-pill text-xs font-bold uppercase tracking-wider mb-3">
+          Admissions &amp; Free Demo
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
+          Visit Us or <span class="gemini-text">Inquire Now</span>
+        </h2>
+        <p class="text-sec text-sm sm:text-base">
+          Naye batches, fee structure ya free demo class ke liye seedha WhatsApp par message karein ya hamare Keshavpura Chauraha office padharein.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+        <!-- Left Column: Contact Info + Google Map -->
+        <div class="lg:col-span-6 flex flex-col gap-6 reveal">
+          <!-- Contact Details Card -->
+          <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+            <h3 class="text-xl font-extrabold">Contact Details</h3>
+
+            <!-- Address -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-blue-500/15 text-blue-400 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-mut">Institute Address</div>
+                <p class="font-semibold text-sm sm:text-base mt-0.5">Rangbari Road, Keshavpura Chauraha, Kota, Rajasthan</p>
+                <p class="font-hindi text-xs text-sec mt-0.5">रंगबाड़ी रोड, केशवपुरा चौराहा, कोटा (राजस्थान)</p>
+              </div>
+            </div>
+
+            <!-- Phone Numbers -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-mut">Phone / Helpline</div>
+                <div class="flex flex-wrap gap-x-4 gap-y-1.5 mt-1">
+                  <a href="tel:+918875723770" class="font-bold text-sm sm:text-base text-blue-400 hover:underline">+91 88757 23770</a>
+                  <a href="tel:+919001564492" class="font-bold text-sm sm:text-base text-blue-400 hover:underline">+91 90015 64492</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Office Timings -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-mut">Office Timings</div>
+                <p class="font-semibold text-sm sm:text-base mt-0.5">Monday – Saturday: 7:00 AM – 7:00 PM</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Embedded Google Map Card -->
+          <div class="glass-card rounded-3xl overflow-hidden flex-1 flex flex-col">
+            <div class="w-full h-60 sm:h-64 relative">
+              <iframe
+                title="Shree Ji Classes Kota Google Map Location"
+                src="https://maps.google.com/maps?q=Shree+Ji+Classes+Keshavpura+Chauraha+Rangbari+Road+Kota&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                class="w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+            <div class="p-4 flex items-center justify-between gap-3 border-t border-theme">
+              <span class="text-xs font-semibold text-sec">Shree Ji Classes, Keshavpura Chauraha</span>
+              <a
+                href="https://maps.google.com/?q=Shree+Ji+Classes+Keshavpura+Chauraha+Rangbari+Road+Kota"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold theme-pill hover:brightness-110 transition"
+              >
+                <span>Open in Google Maps</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Instant WhatsApp Inquiry Form -->
+        <div class="lg:col-span-6 reveal">
+          <div class="glass-card rounded-3xl p-6 sm:p-9 h-full flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="text-2xl font-extrabold">Instant Inquiry Form</h3>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                  Direct WhatsApp
+                </span>
+              </div>
+              <p class="text-sm text-sec mb-7">
+                Apni basic details bharein — submit karte hi aapka structured message seedha Shree Ji Classes ke WhatsApp par khul jayega.
+              </p>
+
+              <form id="inquiryForm" class="space-y-5" novalidate>
+                <!-- Student Name -->
+                <div>
+                  <label for="studentName" class="block text-xs font-bold uppercase tracking-wider text-sec mb-2">
+                    Student Name <span class="text-red-400">*</span>
+                  </label>
+                  <input
+                    id="studentName"
+                    type="text"
+                    required
+                    placeholder="e.g., Rahul Verma"
+                    class="form-field w-full px-4 py-3.5 rounded-xl text-sm font-medium"
+                  />
+                </div>
+
+                <!-- Mobile Number -->
+                <div>
+                  <label for="studentPhone" class="block text-xs font-bold uppercase tracking-wider text-sec mb-2">
+                    Mobile Number <span class="text-red-400">*</span>
+                  </label>
+                  <input
+                    id="studentPhone"
+                    type="tel"
+                    required
+                    maxlength="13"
+                    placeholder="e.g., 9876543210"
+                    class="form-field w-full px-4 py-3.5 rounded-xl text-sm font-medium"
+                  />
+                </div>
+
+                <!-- Target Exam Dropdown -->
+                <div>
+                  <label for="targetExam" class="block text-xs font-bold uppercase tracking-wider text-sec mb-2">
+                    Target Exam / Course <span class="text-red-400">*</span>
+                  </label>
+                  <select
+                    id="targetExam"
+                    required
+                    class="form-field w-full px-4 py-3.5 rounded-xl text-sm font-medium cursor-pointer"
+                  >
+                    <option value="">— Select Your Target Exam —</option>
+                    <option value="Rajasthan Police & Jail Prahari (Guarantee Batch)">Rajasthan Police &amp; Jail Prahari (Guarantee Batch)</option>
+                    <option value="CET — Common Eligibility Test (Graduation / 12th Level)">CET — Common Eligibility Test (Graduation / 12th Level)</option>
+                    <option value="RAS & Rajasthan SI (Sub-Inspector)">RAS &amp; Rajasthan SI (Sub-Inspector)</option>
+                    <option value="Patwar & LDC">Patwar &amp; LDC</option>
+                    <option value="REET (Pre/Mains), BSTC & PTET">REET (Pre/Mains), BSTC &amp; PTET</option>
+                    <option value="SSC, Banking & Railway (Loco Pilot / NTPC)">SSC, Banking &amp; Railway (Loco Pilot / NTPC)</option>
+                    <option value="Krishi Paryavekshak (Agriculture Supervisor)">Krishi Paryavekshak (Agriculture Supervisor)</option>
+                    <option value="J.En. & Mahila Supervisor">J.En. &amp; Mahila Supervisor</option>
+                    <option value="Other Competitive Exam">Other Competitive Exam</option>
+                  </select>
+                </div>
+
+                <!-- Optional Message -->
+                <div>
+                  <label for="studentMsg" class="block text-xs font-bold uppercase tracking-wider text-sec mb-2">
+                    Message / Query <span class="text-mut font-normal normal-case">(Optional)</span>
+                  </label>
+                  <textarea
+                    id="studentMsg"
+                    rows="3"
+                    placeholder="e.g., Morning batch timing aur free demo class kab milegi?"
+                    class="form-field w-full px-4 py-3.5 rounded-xl text-sm font-medium resize-none"
+                  ></textarea>
+                </div>
+
+                <!-- Inline Status Message Box (Never uses alert()) -->
+                <div id="formStatus" class="hidden rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold"></div>
+
+                <!-- Submit Button -->
+                <button
+                  type="submit"
+                  class="gemini-btn w-full py-4 px-6 rounded-2xl text-base font-bold flex items-center justify-center gap-2.5 cursor-pointer"
+                >
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.486 2 2 6.486 2 12c0 1.842.501 3.636 1.449 5.207L2 22l4.938-1.384A9.939 9.939 0 0012 22c5.514 0 10-4.486 10-10S17.514 2 12 2z" />
+                  </svg>
+                  <span>Send Inquiry on WhatsApp</span>
+                </button>
+              </form>
+            </div>
+
+            <p class="text-[11px] text-mut text-center mt-5">
+              Zero spam • Instant reply directly from Shree Ji Classes Admission Desk (+91 88757 23770)
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       8. CLEAN FOOTER
+       ============================================================ -->
+  <footer class="border-t border-theme bg-sec/80 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-theme">
+
+        <!-- Brand Info -->
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-amber-400/50 flex-shrink-0">
+              <img
+                src="logo.png"
+                alt="Shree Ji Classes Logo"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              />
+              <!-- Custom SVG Logo Fallback for Footer -->
+              <svg viewBox="0 0 120 120" class="w-full h-full hidden" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shree Ji Classes Emblem">
+                <defs>
+                  <linearGradient id="goldRingFoot" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FDE68A" />
+                    <stop offset="45%" stop-color="#D97706" />
+                    <stop offset="75%" stop-color="#FBBF24" />
+                    <stop offset="100%" stop-color="#B45309" />
+                  </linearGradient>
+                </defs>
+                <circle cx="60" cy="60" r="58" fill="#0A0D14" />
+                <circle cx="60" cy="60" r="55" fill="none" stroke="url(#goldRingFoot)" stroke-width="4" />
+                <circle cx="60" cy="60" r="49" fill="none" stroke="url(#goldRingFoot)" stroke-width="1.2" opacity="0.8" />
+                <polygon points="60,18 35,28 60,38 85,28" fill="#FFFFFF" />
+                <path d="M44,32 L44,41 C44,44 51,47 60,47 C69,47 76,44 76,41 L76,32 L60,39 Z" fill="#E2E8F0" />
+                <line x1="82" y1="29" x2="82" y2="41" stroke="#FBBF24" stroke-width="2" />
+                <circle cx="82" cy="42" r="2.2" fill="#FBBF24" />
+                <text x="60" y="74" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans Devanagari', sans-serif" font-weight="800" font-size="27">श्रीजी</text>
+                <text x="60" y="94" text-anchor="middle" fill="#FDE68A" font-family="'Noto Sans Devanagari', sans-serif" font-weight="700" font-size="11.5">क्लासेज, कोटा</text>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-lg">Shree Ji Classes, Kota</h3>
+              <p class="font-hindi text-xs text-blue-400 font-semibold">श्रेष्ठता का समावेश</p>
+            </div>
+          </div>
+          <p class="text-sm text-sec leading-relaxed max-w-sm mb-3">
+            Premier government competitive exam coaching institute in Kota offering Guarantee &amp; Separate Batches under the direction of Rakesh Sir.
+          </p>
+          <p class="font-hindi text-xs font-bold text-blue-400">
+            “पढ़ा तो कोई भी देगा, सलेक्शन तो श्री जी ही देगा।”
+          </p>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-mut mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm font-medium text-sec">
+            <li><a href="#home" class="hover:text-blue-400 transition">Home</a></li>
+            <li><a href="#courses" class="hover:text-blue-400 transition">Courses Offered</a></li>
+            <li><a href="#director" class="hover:text-blue-400 transition">Director — Rakesh Sir</a></li>
+            <li><a href="#facilities" class="hover:text-blue-400 transition">Facilities</a></li>
+            <li><a href="#results" class="hover:text-blue-400 transition">Results &amp; Hall of Fame</a></li>
+            <li><a href="#contact" class="hover:text-blue-400 transition">Contact &amp; Map</a></li>
+          </ul>
+        </div>
+
+        <!-- Reach Us -->
+        <div class="md:col-span-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-mut mb-4">Reach Us</h4>
+          <ul class="space-y-3 text-sm text-sec">
+            <li class="leading-relaxed">
+              <strong class="text-[var(--text-primary)]">Address:</strong><br />
+              Rangbari Road, Keshavpura Chauraha, Kota, Rajasthan
+            </li>
+            <li>
+              <strong class="text-[var(--text-primary)]">Director:</strong> Rakesh Sir (राकेश सर)
+            </li>
+            <li>
+              <strong class="text-[var(--text-primary)]">Call:</strong>
+              <a href="tel:+918875723770" class="text-blue-400 hover:underline ml-1">+91 88757 23770</a>,
+              <a href="tel:+919001564492" class="text-blue-400 hover:underline ml-1">+91 90015 64492</a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mut">
+        <p>© <span id="currentYear"></span> Shree Ji Classes, Kota (श्री जी क्लासेज, कोटा). All rights reserved.</p>
+        <p>Rangbari Road, Keshavpura Chauraha, Kota</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       FLOATING WHATSAPP ACTION BUTTON (BOTTOM-RIGHT)
+       ============================================================ -->
+  <a
+    href="https://wa.me/918875723770?text=Namaste%20Shree%20Ji%20Classes%2C%20Kota!%20Mujhe%20coaching%20batches%20ke%20baare%20mein%20jankari%20chahiye."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with Shree Ji Classes on WhatsApp"
+    title="Chat on WhatsApp"
+    class="wa-float fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-white flex items-center justify-center shadow-2xl transition-transform duration-300 hover:scale-110"
+  >
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.486 2 2 6.486 2 12c0 1.842.501 3.636 1.449 5.207L2 22l4.938-1.384A9.939 9.939 0 0012 22c5.514 0 10-4.486 10-10S17.514 2 12 2z" />
+    </svg>
+  </a>
+
+  <!-- ============================================================
+       JAVASCRIPT: THEME TOGGLE, COURSE FILTERS, FORM & ANIMATIONS
+       ============================================================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------
+         1. DUAL THEME MANAGEMENT (DARK DEFAULT + LIGHT MODE)
+         -------------------------------------------------------- */
+      const rootEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggle');
+      const sunIcon = document.getElementById('sunIcon');
+      const moonIcon = document.getElementById('moonIcon');
+
+      function applyTheme(theme) {
+        rootEl.setAttribute('data-theme', theme);
+        if (theme === 'light') {
+          sunIcon.classList.add('hidden');
+          moonIcon.classList.remove('hidden');
+        } else {
+          sunIcon.classList.remove('hidden');
+          moonIcon.classList.add('hidden');
+        }
+        try {
+          localStorage.setItem('shreeji_theme', theme);
+        } catch (err) {
+          // Gracefully ignore storage restrictions in sandboxed environments
+        }
+      }
+
+      // Initialize saved theme or default to 'dark'
+      let savedTheme = 'dark';
+      try {
+        savedTheme = localStorage.getItem('shreeji_theme') || 'dark';
+      } catch (err) {
+        savedTheme = 'dark';
+      }
+      applyTheme(savedTheme);
+
+      themeToggleBtn.addEventListener('click', function () {
+        const current = rootEl.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      /* --------------------------------------------------------
+         2. MOBILE MENU DRAWER
+         -------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+
+      function setMobileMenu(isOpen) {
+        if (isOpen) {
+          mobileMenu.classList.remove('hidden');
+          menuIconOpen.classList.add('hidden');
+          menuIconClose.classList.remove('hidden');
+        } else {
+          mobileMenu.classList.add('hidden');
+          menuIconOpen.classList.remove('hidden');
+          menuIconClose.classList.add('hidden');
+        }
+      }
+
+      mobileMenuBtn.addEventListener('click', function () {
+        const isCurrentlyHidden = mobileMenu.classList.contains('hidden');
+        setMobileMenu(isCurrentlyHidden);
+      });
+
+      document.querySelectorAll('.mobile-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMobileMenu(false);
+        });
+      });
+
+      /* --------------------------------------------------------
+         3. INTERACTIVE COURSE FILTERING
+         -------------------------------------------------------- */
+      const filterButtons = document.querySelectorAll('#courseFilters .filter-btn');
+      const courseCards = document.querySelectorAll('#coursesGrid .course-card');
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const selected = btn.getAttribute('data-filter');
+
+          // Update active pill styling
+          filterButtons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+
+          // Show / hide matching cards cleanly
+          courseCards.forEach(function (card) {
+            const categories = (card.getAttribute('data-category') || '').split(' ');
+            if (selected === 'all' || categories.includes(selected)) {
+              card.style.display = 'flex';
+              card.classList.add('visible');
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      /* --------------------------------------------------------
+         4. WHATSAPP INQUIRY FORM HANDLER (NO alert() USED)
+         -------------------------------------------------------- */
+      const inquiryForm = document.getElementById('inquiryForm');
+      const formStatus = document.getElementById('formStatus');
+
+      function showFormMessage(message, type) {
+        formStatus.textContent = message;
+        formStatus.classList.remove('hidden', 'bg-red-500/15', 'text-red-400', 'border-red-500/30', 'bg-emerald-500/15', 'text-emerald-400', 'border-emerald-500/30');
+        formStatus.classList.add('border');
+        if (type === 'error') {
+          formStatus.classList.add('bg-red-500/15', 'text-red-400', 'border-red-500/30');
+        } else {
+          formStatus.classList.add('bg-emerald-500/15', 'text-emerald-400', 'border-emerald-500/30');
+        }
+      }
+
+      inquiryForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById('studentName').value.trim();
+        const phone = document.getElementById('studentPhone').value.trim();
+        const exam = document.getElementById('targetExam').value.trim();
+        const msg = document.getElementById('studentMsg').value.trim();
+
+        // Clean validation
+        if (!name || name.length < 2) {
+          showFormMessage('Please enter your full name.', 'error');
+          return;
+        }
+        const digitsOnly = phone.replace(/\D/g, '');
+        if (digitsOnly.length < 10) {
+          showFormMessage('Please enter a valid 10-digit mobile number.', 'error');
+          return;
+        }
+        if (!exam) {
+          showFormMessage('Please select your Target Exam / Course.', 'error');
+          return;
+        }
+
+        // Construct clean WhatsApp inquiry payload
+        const whatsappText =
+          'Namaste Shree Ji Classes, Kota!%0A' +
+          '-----------------------------%0A' +
+          '*New Admission / Demo Inquiry*%0A' +
+          '*Student Name:* ' + encodeURIComponent(name) + '%0A' +
+          '*Mobile Number:* ' + encodeURIComponent(phone) + '%0A' +
+          '*Target Exam:* ' + encodeURIComponent(exam) + '%0A' +
+          (msg ? '*Message:* ' + encodeURIComponent(msg) + '%0A' : '') +
+          '-----------------------------%0A' +
+          'Please share batch timings & demo class details.';
+
+        const waUrl = 'https://wa.me/918875723770?text=' + whatsappText;
+
+        showFormMessage('Opening WhatsApp with your inquiry details...', 'success');
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      });
+
+      /* --------------------------------------------------------
+         5. SMOOTH SCROLL-REVEAL ANIMATIONS
+         -------------------------------------------------------- */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+        );
+        revealEls.forEach(function (el) { observer.observe(el); });
+      } else {
+        // Fallback for older browsers
+        revealEls.forEach(function (el) { el.classList.add('visible'); });
+      }
+
+      /* --------------------------------------------------------
+         6. DYNAMIC COPYRIGHT YEAR
+         -------------------------------------------------------- */
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+    })();
+  </script>
+</body>
+</html>
